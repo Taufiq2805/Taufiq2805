@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Obat extends Model
+{
+    use HasFactory;
+    protected $fillable = ['nama_obat', 'jenis_obat', 'tgl_kadaluarsa', 'harga'];
+    public $timestamps = true;
+
+     // relasi ke tabel telepon
+     public function obat ()
+     {
+         return $this->hasMany(Obat::class);
+     }
+     public function pembeli ()
+     {
+         return $this->hasMany(Pembeli::class);
+     }
+}
